@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Setup Guide — WITH GOD Schools</title>
+  <meta name="robots" content="noindex, nofollow"/>
+  <link rel="stylesheet" href="../css/global.css"/>
+  <style>
+    .guide-wrap { max-width: 760px; margin: 0 auto; padding: var(--sp-8) var(--sp-5); }
+    .step-block { display: flex; gap: var(--sp-5); margin-bottom: var(--sp-7); }
+    .step-num {
+      width: 44px; height: 44px; flex-shrink: 0;
+      background: var(--navy); color: var(--gold-light);
+      border-radius: 50%; border: 2px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-serif); font-size: 1.1rem; font-weight: 700;
+      margin-top: 2px;
+    }
+    .step-content h3 { color: var(--navy); margin-bottom: var(--sp-2); font-size: 1.05rem; }
+    .step-content p  { font-size: .9rem; margin-bottom: var(--sp-3); }
+    .step-content ul { list-style: disc; margin-left: var(--sp-5); font-size: .875rem; color: var(--ink-soft); line-height: 1.9; }
+    .tip { background: var(--gold-pale); border-left: 3px solid var(--gold); padding: var(--sp-3) var(--sp-4); border-radius: 0 var(--r-md) var(--r-md) 0; font-size: .85rem; color: var(--gold-dark); margin-top: var(--sp-3); }
+    .tab-name { display:inline-block; background:var(--navy); color:var(--gold-light); font-family:monospace; font-size:.8rem; padding:2px 10px; border-radius:3px; margin-right:6px; margin-bottom:4px; }
+    pre { font-size: .74rem; white-space: pre-wrap; word-break: break-word; }
+    @media (max-width:500px) { .step-block { flex-direction: column; } }
+  </style>
+</head>
+<body>
+
+<div class="top-ribbon">WITH GOD Schools — Setup Guide &nbsp;·&nbsp; Staff Only</div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="school-id" href="../index.html">
+      <div class="crest">
+        <svg viewBox="0 0 60 60" fill="none"><polygon points="30,4 56,20 56,44 30,56 4,44 4,20" fill="none" stroke="#c9a84c" stroke-width="2"/><path d="M22 38 L22 26 L30 20 L38 26 L38 38" stroke="#c9a84c" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="16" r="3" fill="#c9a84c" opacity="0.8"/><path d="M18 42 L42 42" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </div>
+      <div class="school-name-block">
+        <div class="school-name">WITH GOD Schools</div>
+        <div class="school-tag">Setup Guide</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="teacher.html" class="btn btn-navy btn-sm">Staff portal →</a>
+    </div>
+  </div>
+</nav>
+
+<div class="guide-wrap">
+  <div style="margin-bottom:var(--sp-7)">
+    <div style="font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-dark);margin-bottom:var(--sp-2)">Staff only · One-time setup</div>
+    <h1 style="color:var(--navy);margin-bottom:var(--sp-2)">Portal Setup Guide</h1>
+    <p>Follow these steps once. After setup, everyone — students, teachers, and admins — creates their own account and signs in with credentials only they know. Nobody needs to remember or share a web app link.</p>
+  </div>
+
+  <div class="step-block">
+    <div class="step-num">1</div>
+    <div class="step-content">
+      <h3>Create the Google Sheet</h3>
+      <p>Go to <a href="https://sheets.new" target="_blank" rel="noopener">sheets.new</a> and create a blank spreadsheet. Name it anything (e.g. "WITH GOD Schools LMS").</p>
+      <p>Create <strong>five tabs</strong> at the bottom, named exactly (capital first letter, no extra spaces):</p>
+      <p>
+        <span class="tab-name">Questions</span>
+        <span class="tab-name">Answers</span>
+        <span class="tab-name">Students</span>
+        <span class="tab-name">Subjects</span>
+        <span class="tab-name">Traits</span>
+        <span class="tab-name">Teachers</span>
+      </p>
+      <div class="tip">✦ Rename the default "Sheet1" to <code>Questions</code>, then click <strong>+</strong> five times for the rest. Leave <code>Teachers</code> empty except for its header row — staff accounts fill it in automatically when they sign up.</div>
+    </div>
+  </div>
+
+  <div class="step-block">
+    <div class="step-num">2</div>
+    <div class="step-content">
+      <h3>Add the header rows</h3>
+      <p>Paste each line below into <strong>row 1</strong> of the matching tab — one value per cell, starting at A1. (Tip: if pasting puts everything in one cell, use <strong>Data → Split text to columns</strong> with the "|" separator.)</p>
+
+      <p style="margin-bottom:4px"><strong>Questions</strong> (A1 – K1):</p>
+      <pre><code>Question ID | Question | Option A | Option B | Option C | Option D | Correct Answer | Subject | Class | Timestamp | Teacher</code></pre>
+      <div class="tip">🆙 Upgrading an existing sheet? Just rename the <strong>Difficulty</strong> header cell to <strong>Class</strong> — no need to insert a new column or move anything. Existing questions will show as "All classes" until a teacher re-adds them with a specific class.</div>
+
+      <p style="margin:var(--sp-3) 0 4px"><strong>Answers</strong> (A1 – G1):</p>
+      <pre><code>Student Name | Student ID | Question ID | Student Answer | Correct Answer | Is Correct | Timestamp</code></pre>
+
+      <p style="margin:var(--sp-3) 0 4px"><strong>Students</strong> (A1 – S1):</p>
+      <pre><code>Student ID | Name | Reg No | Class | Session | Term | Age | Gender | Next Term | Term Ended | Days Opened | Days Present | Days Absent | Adviser Report | Form Master Report | Principal Report | Passport | Password | Registered By</code></pre>
+      <div class="tip">🆙 Already have a Students tab from before? Just add one more header cell after "Password": <strong>Registered By</strong>. It automatically records which staff member created each student account — nothing else needs to change, and it works fine even if you leave it off (existing rows just show as unregistered).</div>
+
+      <p style="margin:var(--sp-3) 0 4px"><strong>Subjects</strong> (A1 – F1):</p>
+      <pre><code>Student ID | Subject | Test1 | Test2 | Exam | Total</code></pre>
+
+      <p style="margin:var(--sp-3) 0 4px"><strong>Traits</strong> (A1 – D1):</p>
+      <pre><code>Student ID | Category | Trait | Rating</code></pre>
+
+      <p style="margin:var(--sp-3) 0 4px"><strong>Teachers</strong> (A1 – C1 — leave the rest of the tab empty):</p>
+      <pre><code>Teacher Name | PIN | Role</code></pre>
+      <div class="tip">🔒 Passwords and PINs are stored one-way hashed by the script — nobody who opens the spreadsheet, including you, can read anyone's actual password or PIN.</div>
+    </div>
+  </div>
+
+  <div class="step-block">
+    <div class="step-num">3</div>
+    <div class="step-content">
+      <h3>Set your Admin Setup Code</h3>
+      <p>Open <strong>AppsScript_Code.gs</strong> (included in your download) in a text editor before pasting it in. Near the top, find this line:</p>
+      <pre><code>var ADMIN_SETUP_CODE = 'WGS-ADMIN-2026'; // change this before deploying!</code></pre>
+      <p>Change <code>WGS-ADMIN-2026</code> to a secret code of your own. Anyone who knows this code can register as <strong>Admin</strong> (full access to every teacher's questions and results); everyone else registers as a regular <strong>Teacher</strong> (their own questions and results only).</p>
+      <div class="tip">✦ Only share this code with the person(s) who should have full oversight of the school's account — typically the proprietor or head teacher. Regular teachers never need it.</div>
+    </div>
+  </div>
+
+  <div class="step-block">
+    <div class="step-num">4</div>
+    <div class="step-content">
+      <h3>Paste the Apps Script</h3>
+      <p>In your Google Sheet, click <strong>Extensions → Apps Script</strong>. Delete all default code, then paste the entire contents of your edited <strong>AppsScript_Code.gs</strong>. Save with <kbd>Ctrl+S</kbd>.</p>
+    </div>
+  </div>
+
+  <div class="step-block">
+    <div class="step-num">5</div>
+    <div class="step-content">
+      <h3>Deploy as a Web App</h3>
+      <p>In Apps Script, click <strong>Deploy → New deployment</strong>:</p>
+      <ul>
+        <li>Click the gear icon → select <strong>Web app</strong></li>
+        <li>Execute as: <strong>Me</strong></li>
+        <li>Who has access: <strong>Anyone</strong></li>
+        <li>Click <strong>Deploy</strong> and authorise when prompted</li>
+      </ul>
+      <p style="margin-top:var(--sp-3)">Copy the <strong>Web app URL</strong> that appears — it ends in <code>/exec</code>.</p>
+      <div class="tip">⚠️ Every time you edit the script code you must publish a new version (Deploy → Manage deployments → edit → New version → Update) for changes to take effect. The URL stays the same.</div>
+    </div>
+  </div>
+
+  <div class="step-block">
+    <div class="step-num">6</div>
+    <div class="step-content">
+      <h3>Wire the URL into the website (once)</h3>
+      <p>Open <strong>js/lms.js</strong> and paste your Web app URL into the <code>API_URL</code> constant near the top:</p>
+      <pre><code>const API_URL = 'https://script.google.com/macros/s/…/exec';</code></pre>
+      <p>Once this is set, nobody typing in the website ever needs to see or enter that link — students, teachers, and admins only ever deal with their own name/ID and password/PIN.</p>
+    </div>
+  </div>
+
+  <div class="step-block">
+    <div class="step-num">7</div>
+    <div class="step-content">
+      <h3>Everyone signs up for their own account</h3>
+      <p><strong>Students</strong> don't sign up themselves. A teacher or admin opens the <a href="teacher.html">Staff Portal</a> and uses <strong>"Add Student"</strong> to set the student's ID, class, and an initial password — that password is shown once on screen, so write it down or hand it to the student right away. The student then signs in directly at the <a href="student.html">Student Portal</a> with those details.</p>
+      <p><strong>Teachers</strong> open the <a href="teacher.html">Staff Portal</a>, choose "Sign up," and pick a name and PIN. Selecting "Admin" as the account type will ask for the Admin Setup Code from Step 3.</p>
+      <div class="tip">✦ Every name and PIN must be unique across staff, and every Student ID must be unique across students — the system won't let two people register the same one.</div>
+    </div>
+  </div>
+
+  <div class="step-block">
+    <div class="step-num">8</div>
+    <div class="step-content">
+      <h3>Who sees what</h3>
+      <ul>
+        <li><strong>Teachers</strong> only see and manage the questions they personally added, and exam results tied to those questions.</li>
+        <li>When adding questions, a teacher picks a <strong>class</strong> for the whole batch (or "All classes" for something everyone should see) — students only ever see questions meant for their own class, plus anything marked "All classes."</li>
+        <li>Questions can be added one at a time, or <strong>uploaded in bulk from a CSV file</strong> — useful for a whole term's worth of questions at once. A downloadable template is provided in the "Upload many at once" tab.</li>
+        <li><strong>Admins</strong> see and manage every question and result from every teacher, plus a <strong>Teachers</strong> page showing each teacher's subjects and letting you drill into their actual questions, and a <strong>Students</strong> page listing every student, their class, exam status, and which staff member registered them.</li>
+        <li><strong>Students</strong> can take the exam once, view their own report card, and upload their own passport photo. Report cards are visible to the student and to staff.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="step-block">
+    <div class="step-num">9</div>
+    <div class="step-content">
+      <h3>Report cards, passport photos &amp; WhatsApp</h3>
+      <p>Under <strong>Enter Report Card</strong>, staff enter each student's marks, trait ratings, attendance, and remarks. Positions, class averages, and highest/lowest in class are calculated automatically once classmates' scores are saved — make sure every student in a class has the <strong>exact same Class name</strong> (e.g. all "Nursery 2").</p>
+      <p>Passport photos can be uploaded by the student (from "My Passport" in their portal) or by staff on the report card form.</p>
+      <div class="tip">📤 Every report card has a <strong>"Share to WhatsApp"</strong> button. On a phone, it hands a ready-made PDF straight to WhatsApp. On a computer, it downloads the PDF and opens WhatsApp so you can attach it manually.</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <h2 style="color:var(--navy);margin-bottom:var(--sp-5)">Troubleshooting</h2>
+
+  <div style="display:flex;flex-direction:column;gap:var(--sp-4)">
+    <div class="card" style="padding:var(--sp-4) var(--sp-5)">
+      <h3 style="font-size:.95rem;color:var(--navy);margin-bottom:4px">"Could not connect" on sign up or sign in</h3>
+      <p style="font-size:.875rem">Make sure you deployed with <strong>Who has access: Anyone</strong> (not "Anyone with Google account"), and that the <code>API_URL</code> in <code>js/lms.js</code> matches your deployment exactly.</p>
+    </div>
+    <div class="card" style="padding:var(--sp-4) var(--sp-5)">
+      <h3 style="font-size:.95rem;color:var(--navy);margin-bottom:4px">"Wrong admin setup code"</h3>
+      <p style="font-size:.875rem">Check the <code>ADMIN_SETUP_CODE</code> line near the top of the deployed Apps Script — the code entered at sign up must match exactly, including capitalisation.</p>
+    </div>
+    <div class="card" style="padding:var(--sp-4) var(--sp-5)">
+      <h3 style="font-size:.95rem;color:var(--navy);margin-bottom:4px">"Missing sheet tab" error</h3>
+      <p style="font-size:.875rem">One of the six tabs is missing or misnamed. Names must match exactly: <code>Questions</code>, <code>Answers</code>, <code>Students</code>, <code>Subjects</code>, <code>Traits</code>, <code>Teachers</code>.</p>
+    </div>
+    <div class="card" style="padding:var(--sp-4) var(--sp-5)">
+      <h3 style="font-size:.95rem;color:var(--navy);margin-bottom:4px">Report card shows "-" for positions and averages</h3>
+      <p style="font-size:.875rem">Positions and averages need scores from classmates. Enter report cards for the other students in the class, and make sure their <strong>Class</strong> is spelled identically.</p>
+    </div>
+    <div class="card" style="padding:var(--sp-4) var(--sp-5)">
+      <h3 style="font-size:.95rem;color:var(--navy);margin-bottom:4px">"Share to WhatsApp" doesn't attach the file directly</h3>
+      <p style="font-size:.875rem">On desktop browsers, WhatsApp Web can't be handed a file automatically — the PDF downloads and WhatsApp opens so you can attach it yourself. On a phone, it should hand the PDF straight to WhatsApp through the share sheet.</p>
+    </div>
+    <div class="card" style="padding:var(--sp-4) var(--sp-5)">
+      <h3 style="font-size:.95rem;color:var(--navy);margin-bottom:4px">Edited the script but changes aren't working</h3>
+      <p style="font-size:.875rem">Go to Deploy → Manage deployments → edit → change version to <strong>New version</strong> → Update. The URL stays the same.</p>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:var(--sp-8)">
+    <a href="teacher.html" class="btn btn-gold btn-lg">Open Staff Portal →</a>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-gold-line"></div>
+    <div class="footer-bottom">
+      <span>© 2026 WITH GOD Schools · 9, Olowora Street, Igando, Lagos State</span>
+      <span>"God Is Our Strength"</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

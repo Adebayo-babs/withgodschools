@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Staff Portal — WITH GOD Schools</title>
+  <meta name="robots" content="noindex, nofollow"/>
+  <link rel="stylesheet" href="../css/global.css"/>
+  <link rel="stylesheet" href="../css/app.css"/>
+</head>
+<body>
+
+<div class="top-ribbon">WITH GOD Schools — Staff Portal &nbsp;·&nbsp; Restricted Access</div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="school-id" href="../index.html">
+      <div class="crest">
+        <svg viewBox="0 0 60 60" fill="none"><polygon points="30,4 56,20 56,44 30,56 4,44 4,20" fill="none" stroke="#c9a84c" stroke-width="2"/><path d="M22 38 L22 26 L30 20 L38 26 L38 38" stroke="#c9a84c" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="16" r="3" fill="#c9a84c" opacity="0.8"/><path d="M18 42 L42 42" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </div>
+      <div class="school-name-block">
+        <div class="school-name">WITH GOD Schools</div>
+        <div class="school-tag">Staff Portal</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <div class="conn-chip" id="conn-chip">
+        <span class="dot dot-yellow" id="conn-dot"></span>
+        <span id="conn-label">Not connected</span>
+      </div>
+      <a href="../index.html" class="btn btn-ghost btn-sm">← Home</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Login -->
+<div id="login-screen">
+  <div class="connect-screen-wrap">
+    <div class="connect-card" id="teacher-auth">
+      <div class="connect-card-header">
+        <div class="crest" style="width:56px;height:56px">
+          <svg viewBox="0 0 60 60" fill="none"><polygon points="30,4 56,20 56,44 30,56 4,44 4,20" fill="none" stroke="#c9a84c" stroke-width="2"/><path d="M22 38 L22 26 L30 20 L38 26 L38 38" stroke="#c9a84c" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="16" r="3" fill="#c9a84c" opacity="0.8"/><path d="M18 42 L42 42" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <h2>Staff Portal</h2>
+        <p>Authorised staff only — each account is personal to you</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-signin" onclick="switchTeacherTab('signin')">Sign in</button>
+        <button class="auth-tab" id="tab-signup" onclick="switchTeacherTab('signup')">Sign up</button>
+      </div>
+
+      <!-- Sign in -->
+      <div class="auth-panel active" id="panel-signin">
+        <div class="form-grid" style="gap:var(--sp-4)">
+          <div class="form-group">
+            <label>Your PIN <span class="req">*</span></label>
+            <input type="password" id="si-pin" placeholder="Your personal PIN" onkeydown="if(event.key==='Enter')teacherLogin()"/>
+          </div>
+          <button class="btn btn-navy btn-md" onclick="teacherLogin()" id="login-btn" style="width:100%;justify-content:center;margin-top:var(--sp-2)">Sign in →</button>
+          <p class="auth-hint">No account yet? <button class="auth-error-link" onclick="switchTeacherTab('signup')">Sign up here</button></p>
+        </div>
+      </div>
+
+      <!-- Sign up -->
+      <div class="auth-panel" id="panel-signup">
+        <div class="form-grid" style="gap:var(--sp-4)">
+          <div class="form-group"><label>Your name <span class="req">*</span></label><input type="text" id="su-name" placeholder="e.g. Mrs. Adeyemi" autocomplete="name"/></div>
+          <div class="form-group"><label>Choose a PIN <span class="req">*</span></label><input type="password" id="su-pin" placeholder="At least 4 characters"/></div>
+          <div class="form-group"><label>Confirm PIN <span class="req">*</span></label><input type="password" id="su-pin2" placeholder="Retype your PIN"/></div>
+          <div class="form-group">
+            <label>Account type</label>
+            <select id="su-role" onchange="onSignupRoleChange()">
+              <option value="Teacher" selected>Teacher</option>
+              <option value="Admin">Admin</option>
+            </select>
+          </div>
+          <div class="form-group" id="su-admincode-group" style="display:none">
+            <label>Admin setup code <span class="req">*</span></label>
+            <input type="password" id="su-admincode" placeholder="Given to you by the school"/>
+            <span class="auth-hint" style="margin-top:0">Only needed to register as Admin</span>
+          </div>
+          <button class="btn btn-navy btn-md" onclick="teacherSignup()" id="signup-btn" style="width:100%;justify-content:center;margin-top:var(--sp-2)">Create account →</button>
+          <p class="auth-hint">Already registered? <button class="auth-error-link" onclick="switchTeacherTab('signin')">Sign in here</button></p>
+        </div>
+      </div>
+
+      <p style="text-align:center;font-size:.78rem;color:var(--ink-faint);margin-top:var(--sp-4)">Need help? See the <a href="setup.html">setup guide</a>.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Dashboard -->
+<div id="dashboard" style="display:none">
+  <div class="portal-header">
+    <div class="portal-header-inner">
+      <div class="portal-title-block">
+        <h1>Staff Dashboard</h1>
+        <p>WITH GOD Schools — Examination &amp; Report Card Management</p>
+      </div>
+      <div class="portal-meta">
+        <div class="portal-user-chip">
+          <div class="portal-avatar" id="t-avatar">T</div>
+          <div>
+            <div class="portal-user-name" id="t-name-display">Teacher</div>
+            <div class="portal-user-role">Staff <span class="role-badge" id="t-role-display">Teacher</span></div>
+          </div>
+        </div>
+        <button class="btn btn-outline-gold btn-sm" onclick="tLogout()">Sign out</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div class="sidebar-card">
+        <div class="sidebar-section-title">Manage</div>
+        <button class="nav-item active" id="nav-add" onclick="tNav('add')">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+          <span>Add Question</span>
+        </button>
+        <div class="sidebar-divider" id="nav-add-sep"></div>
+        <button class="nav-item" id="nav-bank" onclick="tNav('bank')">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
+          <span>Question Bank</span>
+          <span class="nav-count" id="q-count">0</span>
+        </button>
+        <div class="sidebar-divider"></div>
+        <button class="nav-item" id="nav-results" onclick="tNav('results')">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          <span>Exam Results</span>
+          <span class="nav-count" id="r-count">0</span>
+        </button>
+        <div class="sidebar-divider"></div>
+        <button class="nav-item" id="nav-addstudent" onclick="tNav('addstudent')">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="17" y1="11" x2="23" y2="11"/></svg>
+          <span>Add Student</span>
+        </button>
+        <div class="sidebar-divider"></div>
+        <button class="nav-item" id="nav-report" onclick="tNav('report')">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+          <span>Report Card</span>
+        </button>
+        <div class="sidebar-divider" id="nav-admin-sep-1" style="display:none"></div>
+        <button class="nav-item" id="nav-staff" onclick="tNav('staff')" style="display:none">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Teachers</span>
+        </button>
+        <div class="sidebar-divider" id="nav-admin-sep-2" style="display:none"></div>
+        <button class="nav-item" id="nav-students" onclick="tNav('students')" style="display:none">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5-10-5z"/><path d="M6 12v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg>
+          <span>Students</span>
+        </button>
+        <div class="sidebar-divider"></div>
+        <button class="nav-item" onclick="tLogout()">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Sign out</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+
+      <!-- ADD QUESTION -->
+      <div class="page active" id="page-add">
+        <div class="page-head"><div><h2>Add Questions</h2><p>Saved directly to your Google Sheet. Students never see the correct answer — marking happens on the server.</p></div></div>
+
+        <!-- Step 1: choose the subject and class for this batch -->
+        <div class="form-card" style="max-width:520px" id="add-subject-step">
+          <div class="form-group">
+            <label>Which subject are these questions for? <span class="req">*</span></label>
+            <select id="q-subject-select" onchange="onSubjectSelectChange()">
+              <option value="">Loading subjects…</option>
+            </select>
+            <input type="text" id="q-subject-new" placeholder="Type the new subject name" style="display:none;margin-top:8px"/>
+          </div>
+          <div class="form-group" style="margin-top:var(--sp-4)">
+            <label>Which class are these questions for? <span class="req">*</span></label>
+            <select id="q-class-select">
+              <option value="">Select who this exam is for…</option>
+              <option value="__all__">All classes (general)</option>
+              <optgroup label="Nursery">
+                <option>Nursery 1</option>
+                <option>Nursery 2</option>
+              </optgroup>
+              <optgroup label="Kindergarten">
+                <option>KG 1</option>
+                <option>KG 2</option>
+              </optgroup>
+              <optgroup label="Primary">
+                <option>Primary 1</option>
+                <option>Primary 2</option>
+                <option>Primary 3</option>
+                <option>Primary 4</option>
+                <option>Primary 5</option>
+                <option>Primary 6</option>
+              </optgroup>
+              <optgroup label="Secondary">
+                <option>JSS 1</option>
+                <option>JSS 2</option>
+                <option>JSS 3</option>
+                <option>SSS 1</option>
+                <option>SSS 2</option>
+                <option>SSS 3</option>
+              </optgroup>
+            </select>
+            <span class="auth-hint" style="margin-top:0">Only students in this class will see these questions on their exam</span>
+          </div>
+          <button class="btn btn-gold btn-md" onclick="startAddingQuestions()" style="width:100%;justify-content:center;margin-top:var(--sp-3)">
+            Start adding questions →
+          </button>
+        </div>
+
+        <!-- Step 2: add questions under the chosen subject + class -->
+        <div class="form-card" style="max-width:720px;display:none" id="add-question-step">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--sp-4);padding-bottom:var(--sp-4);border-bottom:1px solid var(--border)">
+            <div style="font-size:.9rem;color:var(--ink-muted)">Adding questions for <strong id="add-subject-label" style="color:var(--navy)"></strong></div>
+            <button class="btn btn-ghost btn-sm" onclick="changeSubject()">Change subject/class</button>
+          </div>
+
+          <div class="auth-tabs" style="margin-bottom:var(--sp-5)">
+            <button class="auth-tab active" id="tab-single" onclick="switchAddMode('single')">Add one at a time</button>
+            <button class="auth-tab" id="tab-paste" onclick="switchAddMode('paste')">Paste questions</button>
+            <button class="auth-tab" id="tab-bulk" onclick="switchAddMode('bulk')">Upload CSV</button>
+          </div>
+
+          <!-- Single-question entry -->
+          <div class="auth-panel active" id="panel-single">
+            <div class="form-grid">
+              <div class="form-group"><label>Question text <span class="req">*</span></label><textarea id="q-text" rows="3" placeholder="Type the question here…"></textarea></div>
+              <div class="form-group">
+                <label>Answer options — click a letter to mark correct <span class="req">*</span></label>
+                <div style="display:flex;flex-direction:column;gap:var(--sp-3);margin-top:var(--sp-2)">
+                  <div class="opt-input-row"><div class="opt-letter" id="ltr-A" onclick="setCorrect('A')">A</div><input type="text" id="opt-A" placeholder="Option A"/></div>
+                  <div class="opt-input-row"><div class="opt-letter" id="ltr-B" onclick="setCorrect('B')">B</div><input type="text" id="opt-B" placeholder="Option B"/></div>
+                  <div class="opt-input-row"><div class="opt-letter" id="ltr-C" onclick="setCorrect('C')">C</div><input type="text" id="opt-C" placeholder="Option C"/></div>
+                  <div class="opt-input-row"><div class="opt-letter" id="ltr-D" onclick="setCorrect('D')">D</div><input type="text" id="opt-D" placeholder="Option D"/></div>
+                </div>
+                <p style="font-size:.8rem;color:var(--ink-muted);margin-top:var(--sp-2)">Correct answer: <strong id="correct-display" style="color:var(--gold-dark)">None selected</strong></p>
+              </div>
+              <div style="display:flex;justify-content:flex-end;gap:var(--sp-3)">
+                <button class="btn btn-subtle btn-md" onclick="clearQForm()">Clear</button>
+                <button class="btn btn-gold btn-md" onclick="uploadQuestion()" id="upload-btn">Upload question</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Paste questions as typed text -->
+          <div class="auth-panel" id="panel-paste">
+            <div style="background:var(--gold-pale);border:1px solid var(--border-dark);border-radius:var(--r-md);padding:var(--sp-4);font-size:.85rem;color:var(--gold-dark);margin-bottom:var(--sp-4);line-height:1.7">
+              Paste questions typed like this — numbered, with the four options on one line and an <strong>Answer:</strong> line after each:
+              <pre style="background:rgba(255,255,255,0.5);border-radius:var(--r-sm);padding:8px 10px;margin-top:8px;font-size:.78rem;white-space:pre-wrap;color:var(--ink)">1. What is 2 + 2?
+A. 3  B. 4  C. 5  D. 6
+Answer: B</pre>
+              The subject and class above apply to every question — don't include them in the text.
+            </div>
+            <div class="form-group">
+              <label>Paste your questions</label>
+              <textarea id="paste-text" rows="10" placeholder="1. Question text?
+A. Option A  B. Option B  C. Option C  D. Option D
+Answer: B
+
+2. Next question?
+..."></textarea>
+            </div>
+            <button class="btn btn-gold btn-md" onclick="parsePastedText()" style="margin-top:var(--sp-3)">Preview questions →</button>
+            <div id="paste-preview"></div>
+          </div>
+
+          <!-- Bulk CSV upload -->
+          <div class="auth-panel" id="panel-bulk">
+            <div style="background:var(--gold-pale);border:1px solid var(--border-dark);border-radius:var(--r-md);padding:var(--sp-4);font-size:.85rem;color:var(--gold-dark);margin-bottom:var(--sp-4);line-height:1.7">
+              Upload a CSV file with one question per row: <strong>Question, Option A, Option B, Option C, Option D, Correct Answer</strong>.
+              In the last column, type the <strong>letter</strong> (A, B, C, or D) of whichever option is correct — the same way you'd click a letter when adding one question at a time.
+              For example, if Option B holds the right answer, put <strong>B</strong> in that row's last column.
+              The subject and class above apply to every row — don't include them in the file.
+              <br/><button class="auth-error-link" style="color:var(--gold-dark);text-decoration:underline" onclick="downloadCsvTemplate()">Download a template →</button>
+            </div>
+            <div class="form-group">
+              <label>CSV file</label>
+              <input type="file" id="bulk-csv-file" accept=".csv,text/csv" onchange="onBulkFileChosen(this)"/>
+            </div>
+            <div id="bulk-preview"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUESTION BANK -->
+      <div class="page" id="page-bank">
+        <div class="page-head">
+          <div><h2>Question Bank</h2><p id="bank-scope-note">Showing only questions you added.</p></div>
+          <button class="btn btn-subtle btn-sm" onclick="loadQuestions()">↻ Refresh</button>
+        </div>
+        <div class="stats-row">
+          <div class="stat-card"><div class="stat-val" id="s-total">—</div><div class="stat-lbl">Questions</div></div>
+          <div class="stat-card"><div class="stat-val" id="s-subjects">—</div><div class="stat-lbl">Subjects</div></div>
+        </div>
+        <div style="display:flex;gap:var(--sp-4);flex-wrap:wrap;margin-bottom:var(--sp-5)">
+          <div class="form-group" style="max-width:280px">
+            <label>Filter by subject</label>
+            <select id="bank-subject-filter" onchange="renderQList()">
+              <option value="">All subjects</option>
+            </select>
+          </div>
+          <div class="form-group" style="max-width:280px">
+            <label>Filter by class</label>
+            <select id="bank-class-filter" onchange="renderQList()">
+              <option value="">All classes</option>
+            </select>
+          </div>
+        </div>
+        <div id="q-list"></div>
+      </div>
+
+      <!-- EXAM RESULTS -->
+      <div class="page" id="page-results">
+        <div class="page-head">
+          <div><h2>Exam Results</h2><p id="results-scope-note">Showing results only for your own questions.</p></div>
+          <button class="btn btn-subtle btn-sm" onclick="loadResults()">↻ Refresh</button>
+        </div>
+        <div id="results-area"></div>
+      </div>
+
+      <!-- ADD STUDENT -->
+      <div class="page" id="page-addstudent">
+        <div class="page-head"><div><h2>Add a Student</h2><p>Create a student's login. There is no self-signup — give these details to the student directly.</p></div></div>
+        <div class="form-card" style="max-width:520px">
+          <div class="form-grid">
+            <div class="form-group"><label>Student full name <span class="req">*</span></label><input type="text" id="as-name" placeholder="e.g. Alalade Ayomide"/></div>
+            <div class="form-group"><label>Student ID <span class="req">*</span></label><input type="text" id="as-id" placeholder="e.g. WGS2024001"/></div>
+            <div class="form-group">
+              <label>Class <span class="req">*</span></label>
+              <select id="as-class">
+                <option value="">Select class…</option>
+                <optgroup label="Nursery">
+                  <option>Nursery 1</option>
+                  <option>Nursery 2</option>
+                </optgroup>
+                <optgroup label="Kindergarten">
+                  <option>KG 1</option>
+                  <option>KG 2</option>
+                </optgroup>
+                <optgroup label="Primary">
+                  <option>Primary 1</option>
+                  <option>Primary 2</option>
+                  <option>Primary 3</option>
+                  <option>Primary 4</option>
+                  <option>Primary 5</option>
+                  <option>Primary 6</option>
+                </optgroup>
+                <optgroup label="Secondary">
+                  <option>JSS 1</option>
+                  <option>JSS 2</option>
+                  <option>JSS 3</option>
+                  <option>SSS 1</option>
+                  <option>SSS 2</option>
+                  <option>SSS 3</option>
+                </optgroup>
+              </select>
+            </div>
+            <div class="form-group"><label>Password <span class="req">*</span></label><input type="password" id="as-pass" placeholder="At least 4 characters"/></div>
+            <div class="form-group"><label>Confirm password <span class="req">*</span></label><input type="password" id="as-pass2" placeholder="Retype the password"/></div>
+            <button class="btn btn-gold btn-md" onclick="createStudentAccount()" id="addstudent-btn" style="width:100%;justify-content:center;margin-top:var(--sp-2)">Create student account</button>
+          </div>
+        </div>
+        <div id="addstudent-result" style="max-width:520px;margin-top:var(--sp-5)"></div>
+      </div>
+
+      <!-- REPORT CARD (lookup, edit, and view in one place) -->
+      <div class="page" id="page-report">
+        <div class="page-head">
+          <div><h2>Report Card</h2><p>Look up a student to see everything on their report card, edit it, and print or share it — all in one place.</p></div>
+        </div>
+        <div class="form-card" style="max-width:500px;margin-bottom:var(--sp-6)">
+          <div class="form-group">
+            <label>Student ID or Reg. No</label>
+            <div style="display:flex;gap:var(--sp-3)">
+              <input type="text" id="rc-lookup-id" placeholder="e.g. WGS2024001" style="flex:1"
+                onkeydown="if(event.key==='Enter')loadReportCardFor()"/>
+              <button class="btn btn-navy btn-md" onclick="loadReportCardFor()">Load →</button>
+            </div>
+          </div>
+        </div>
+        <div id="report-form-area"></div>
+        <div id="rc-preview-area" style="margin-top:var(--sp-7)"></div>
+      </div>
+
+      <!-- TEACHERS (Admin only) -->
+      <div class="page" id="page-staff">
+        <div class="page-head">
+          <div><h2>Teachers</h2><p>Every teacher's subjects and questions across the whole school — visible to Admin accounts only.</p></div>
+          <button class="btn btn-subtle btn-sm" onclick="loadStaffOverview()">↻ Refresh</button>
+        </div>
+        <div id="staff-area"></div>
+      </div>
+
+      <!-- STUDENTS (Admin only) -->
+      <div class="page" id="page-students">
+        <div class="page-head">
+          <div><h2>Students</h2><p>Every registered student, their class, and exam status — visible to Admin accounts only.</p></div>
+          <button class="btn btn-subtle btn-sm" onclick="loadStudentsOverview()">↻ Refresh</button>
+        </div>
+        <div style="display:flex;gap:var(--sp-4);flex-wrap:wrap;margin-bottom:var(--sp-5)">
+          <div class="form-group" style="max-width:280px">
+            <label>Filter by class</label>
+            <select id="students-class-filter" onchange="renderStudentsOverview()">
+              <option value="">All classes</option>
+            </select>
+          </div>
+          <div class="form-group" style="max-width:280px">
+            <label>Filter by registering staff</label>
+            <select id="students-teacher-filter" onchange="renderStudentsOverview()">
+              <option value="">All staff</option>
+            </select>
+          </div>
+        </div>
+        <div id="students-area"></div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<div id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="../js/lms.js"></script>
+<script src="../js/teacher.js"></script>
+</body>
+</html>
