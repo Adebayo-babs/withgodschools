@@ -101,6 +101,18 @@ const LMS = (() => {
       .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
+  /* Strips invisible Unicode formatting characters — most notably
+     right-to-left override marks — that can silently ride along when text
+     is copy-pasted from Word, PDF, or some CSV exports. They don't show up
+     while typing, but make text render mirrored/scrambled even though the
+     underlying characters are technically untouched. Applied to any
+     question, option, or subject text before it's saved. */
+  function sanitizeText(str) {
+    return String(str ?? '')
+      .replace(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g, '')
+      .trim();
+  }
+
   function showPage(id) {
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
     const p = document.getElementById(id);
@@ -170,7 +182,6 @@ const LMS = (() => {
         <td>${x.test1}</td><td>${x.test2}</td><td>${x.exam}</td>
         <td class="rc-b">${x.total}</td>
         <td class="rc-b">${g}</td>
-        <td>${ordinal(x.position)}</td>
         <td>${v(x.classAvg)}</td>
         <td>${v(x.weighted)}</td>
         <td>${v(x.highest)}</td>
@@ -182,7 +193,7 @@ const LMS = (() => {
     // Pad to a fixed-height table like the printed sheet
     const padRows = Math.max(0, 12 - sub.length);
     const emptyRows = Array.from({ length: padRows }, () =>
-      `<tr class="rc-empty-row"><td class="rc-sub">&nbsp;</td>${'<td></td>'.repeat(10)}<td></td></tr>`).join('');
+      `<tr class="rc-empty-row"><td class="rc-sub">&nbsp;</td>${'<td></td>'.repeat(9)}<td></td></tr>`).join('');
 
     const traitRow = t => `<tr><td class="rc-sub">${esc(t['Trait'] || '')}</td><td class="rc-b" style="text-align:center">${v(t['Rating'])}</td></tr>`;
 
@@ -235,22 +246,22 @@ const LMS = (() => {
       <!-- ── Summary block ── -->
       <table class="rc-bio rc-summary">
         <tr>
-          <td class="rc-k">Position in entire class</td><td class="rc-v">${ordinal(sum.position)}</td>
+          <td class="rc-k">Overall total score</td><td class="rc-v">${v(sum.overallTotal)}</td>
           <td class="rc-k">No. of students in class</td><td class="rc-v">${v(sum.classCount)}</td>
           <td class="rc-k">No. of days school opened</td><td class="rc-v">${esc(v(s['Days Opened']))}</td>
         </tr>
         <tr>
-          <td class="rc-k">Overall total score</td><td class="rc-v">${v(sum.overallTotal)}</td>
+          <td class="rc-k">Student's average score</td><td class="rc-v">${v(sum.average)}</td>
           <td class="rc-k">Class average score</td><td class="rc-v">${v(sum.classAvg)}</td>
           <td class="rc-k">No. of days present</td><td class="rc-v">${esc(v(s['Days Present']))}</td>
         </tr>
         <tr>
-          <td class="rc-k">Student's average score</td><td class="rc-v">${v(sum.average)}</td>
+          <td class="rc-k">Highest average in class</td><td class="rc-v">${v(sum.highestAvg)}</td>
           <td class="rc-k">Lowest average in class</td><td class="rc-v">${v(sum.lowestAvg)}</td>
           <td class="rc-k">No. of days absent</td><td class="rc-v">${esc(v(s['Days Absent']))}</td>
         </tr>
         <tr>
-          <td class="rc-k">Highest average in class</td><td class="rc-v">${v(sum.highestAvg)}</td>
+          <td class="rc-k"></td><td class="rc-v"></td>
           <td class="rc-k">Overall performance</td><td class="rc-v rc-b">${esc(v(sum.performance))}</td>
           <td class="rc-k"></td><td class="rc-v"></td>
         </tr>
@@ -266,7 +277,6 @@ const LMS = (() => {
             <th><span>Exam (60)</span></th>
             <th><span>Total (100)</span></th>
             <th><span>Grade</span></th>
-            <th><span>Subject Position</span></th>
             <th><span>Class Average</span></th>
             <th><span>Weighted Score</span></th>
             <th><span>Highest in Class</span></th>
@@ -275,7 +285,7 @@ const LMS = (() => {
           </tr>
         </thead>
         <tbody>
-          ${subjectRows || `<tr><td colspan="12" class="rc-none">No subject scores entered yet</td></tr>`}
+          ${subjectRows || `<tr><td colspan="11" class="rc-none">No subject scores entered yet</td></tr>`}
           ${subjectRows ? emptyRows : ''}
         </tbody>
       </table>
@@ -388,7 +398,7 @@ const LMS = (() => {
 
   return {
     SCHOOL, API_URL, store, toast, spin, setApi, getApi, setPin, GET, POST,
-    grade, gradePoint, gradeRemark, gradeMsg, relTime, esc,
+    grade, gradePoint, gradeRemark, gradeMsg, relTime, esc, sanitizeText,
     showPage, setActive, compressImage, renderReportCard, ordinal, shareReportPDF,
   };
 })();

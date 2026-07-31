@@ -28,6 +28,16 @@
 
 var ADMIN_SETUP_CODE = 'WGS-ADMIN-2026'; // change this before deploying!
 
+/* Strips invisible Unicode formatting characters — most notably
+   right-to-left override marks — that can silently ride along from
+   copy-pasted Word/PDF/CSV content. They render text mirrored/scrambled
+   even though the characters are technically still "there". The client
+   already does this, but it's cheap insurance against anything calling
+   the API directly. */
+function sanitizeText(s) {
+  return String(s || '').replace(/[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g, '').trim();
+}
+
 function hashSecret(s) {
   var raw = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(s), Utilities.Charset.UTF_8);
   return raw.map(function (b) {
@@ -121,10 +131,10 @@ function doPost(e) {
 
     if (a === 'addQuestion') {
       mustSheet(ss, 'Questions').appendRow([
-        body.questionId, body.question,
-        body.optionA, body.optionB, body.optionC, body.optionD,
+        body.questionId, sanitizeText(body.question),
+        sanitizeText(body.optionA), sanitizeText(body.optionB), sanitizeText(body.optionC), sanitizeText(body.optionD),
         String(body.correctAnswer || '').trim().toUpperCase(),
-        body.subject, body.forClass || '', new Date().toISOString(),
+        sanitizeText(body.subject), body.forClass || '', new Date().toISOString(),
         t.name  // owning teacher — set by the server, not the client
       ]);
       return json({ success: true });
@@ -169,6 +179,8 @@ function doPost(e) {
     }
 
     if (a === 'saveReport') {
+      if (body.student && body.student['Name']) body.student['Name'] = sanitizeText(body.student['Name']);
+      (body.subjects || []).forEach(function (s) { if (s['Subject']) s['Subject'] = sanitizeText(s['Subject']); });
       upsertRow(ss, 'Students', 'Student ID', body.student);
       replaceStudentRows(ss, 'Subjects', 'Student ID', body.studentId, body.subjects);
       replaceStudentRows(ss, 'Traits',   'Student ID', body.studentId, body.traits);

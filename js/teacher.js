@@ -191,7 +191,7 @@ function onSubjectSelectChange() {
 
 function currentSubjectValue() {
   const sel = document.getElementById('q-subject-select');
-  if (sel.value === '__new__') return document.getElementById('q-subject-new').value.trim();
+  if (sel.value === '__new__') return LMS.sanitizeText(document.getElementById('q-subject-new').value);
   return sel.value;
 }
 
@@ -253,11 +253,11 @@ function clearQFields() {
 function clearQForm() { clearQFields(); }
 
 async function uploadQuestion() {
-  const text = document.getElementById('q-text').value.trim();
-  const optA = document.getElementById('opt-A').value.trim();
-  const optB = document.getElementById('opt-B').value.trim();
-  const optC = document.getElementById('opt-C').value.trim();
-  const optD = document.getElementById('opt-D').value.trim();
+  const text = LMS.sanitizeText(document.getElementById('q-text').value);
+  const optA = LMS.sanitizeText(document.getElementById('opt-A').value);
+  const optB = LMS.sanitizeText(document.getElementById('opt-B').value);
+  const optC = LMS.sanitizeText(document.getElementById('opt-C').value);
+  const optD = LMS.sanitizeText(document.getElementById('opt-D').value);
   if (!selectedSubject) { LMS.toast('Choose a subject first', 'error'); changeSubject(); return; }
   if (!text || !optA || !optB || !optC || !optD) { LMS.toast('Fill in the question and all four options', 'error'); return; }
   if (!correctAns) { LMS.toast('Click a letter to mark the correct answer', 'error'); return; }
@@ -349,7 +349,7 @@ function onBulkFileChosen(input) {
   const reader = new FileReader();
   reader.onerror = () => LMS.toast('Could not read that file', 'error');
   reader.onload = () => {
-    let rows = parseCsv(String(reader.result));
+    let rows = parseCsv(LMS.sanitizeText(decodeCsvBytes(reader.result)));
     // Drop a header row if the first cell looks like a column label
     if (rows.length && /^question$/i.test((rows[0][0] || '').trim())) rows = rows.slice(1);
 
@@ -371,7 +371,25 @@ function onBulkFileChosen(input) {
     bulkPreviewId = 'bulk-preview';
     renderBulkPreview(valid, errors, 'bulk-preview');
   };
-  reader.readAsText(file);
+  reader.readAsArrayBuffer(file);
+}
+
+/* Decodes CSV bytes robustly. Tries UTF-8 first; if that produces the
+   "�" replacement character, the file almost certainly isn't UTF-8 —
+   most commonly a CSV exported from Excel using plain "CSV (Comma
+   delimited)" instead of "CSV UTF-8", which saves as Windows-1252. Falls
+   back to that encoding, which fixes the vast majority of real-world
+   mis-encoded uploads without the teacher needing to do anything differently. */
+function decodeCsvBytes(buffer) {
+  let text = new TextDecoder('utf-8').decode(buffer);
+  if (text.includes('\uFFFD')) {
+    try {
+      const fallback = new TextDecoder('windows-1252').decode(buffer);
+      if (!fallback.includes('\uFFFD')) text = fallback;
+    } catch { /* browser doesn't support this decoder — keep the UTF-8 attempt */ }
+  }
+  // Strip a leading byte-order-mark some Excel exports include
+  return text.charCodeAt(0) === 0xFEFF ? text.slice(1) : text;
 }
 
 /* Parses questions typed like:
@@ -381,8 +399,8 @@ function onBulkFileChosen(input) {
    Tolerant of "1)" vs "1.", options on one line or several,
    and "Answer:" in any case. */
 function parsePastedText() {
-  const text = document.getElementById('paste-text').value;
-  if (!text.trim()) { LMS.toast('Paste your questions first', 'error'); return; }
+  const text = LMS.sanitizeText(document.getElementById('paste-text').value);
+  if (!text) { LMS.toast('Paste your questions first', 'error'); return; }
 
   const blockRegex = /(\d+)[.)]\s*([\s\S]*?)\s*A[.)]\s*([\s\S]*?)\s*B[.)]\s*([\s\S]*?)\s*C[.)]\s*([\s\S]*?)\s*D[.)]\s*([\s\S]*?)\s*Answer\s*:\s*([A-D])\b/gi;
   const valid = [], errors = [];
@@ -1153,12 +1171,13 @@ function subjectRowHtml(subject, i, prefill) {
   const t1 = prefill ? prefill.test1 : '';
   const t2 = prefill ? prefill.test2 : '';
   const ex = prefill ? prefill.exam : '';
+  const isAuto = !!(prefill && prefill.source === 'exam');
   let hint = '';
-  if (prefill && prefill.source === 'exam') {
+  if (isAuto) {
     const raw = examScoresCache[subject];
     hint = raw ? `✓ From exam: ${raw.score}/${raw.total} correct` : '✓ From exam results';
   }
-  return `<tr id="rc-subj-row-${i}">
+  return `<tr id="rc-subj-row-${i}"${isAuto ? ` data-auto-exam="${ex}"` : ''}>
     <td style="padding:6px 8px;font-size:.85rem;text-align:left">
       <span style="display:flex;align-items:center;gap:8px;justify-content:space-between">
         ${LMS.esc(subject)}
@@ -1190,7 +1209,7 @@ function removeReportSubject(i) {
    elsewhere on the form. */
 function addReportSubject() {
   const input = document.getElementById('rc-new-subject');
-  const name = input.value.trim();
+  const name = LMS.sanitizeText(input.value);
   if (!name) { LMS.toast('Type a subject name first', 'error'); return; }
   if (reportSubjects.some(s => s.toLowerCase() === name.toLowerCase())) {
     LMS.toast('That subject is already in the list', 'error'); return;
@@ -1201,8 +1220,10 @@ function addReportSubject() {
   input.value = '';
   const d = examScoresCache[name];
   if (d) {
-    document.getElementById(`ex-${i}`).value = Math.round((d.score / d.total) * 60);
+    const autoVal = Math.round((d.score / d.total) * 60);
+    document.getElementById(`ex-${i}`).value = autoVal;
     document.getElementById(`ex-hint-${i}`).textContent = `✓ From exam: ${d.score}/${d.total} correct`;
+    document.getElementById(`rc-subj-row-${i}`).setAttribute('data-auto-exam', String(autoVal));
   }
 }
 
@@ -1248,12 +1269,22 @@ async function saveReportCard() {
   // set here, so a student's own account/photo is preserved on save.
 
   const subjects = reportSubjects.map((name, i) => {
+    const rowEl = document.getElementById(`rc-subj-row-${i}`);
     const t1El = document.getElementById(`t1-${i}`), t2El = document.getElementById(`t2-${i}`), exEl = document.getElementById(`ex-${i}`);
     const t1 = parseInt(t1El && t1El.value) || 0;
     const t2 = parseInt(t2El && t2El.value) || 0;
     const ex = parseInt(exEl && exEl.value) || 0;
+
+    // A subject that only ever had an auto-filled Exam preview — never
+    // touched by the teacher — stays a live preview instead of getting
+    // permanently saved. Otherwise resetting the underlying exam attempt
+    // later would have no saved score left to actually clear.
+    const autoExamAttr = rowEl ? rowEl.getAttribute('data-auto-exam') : null;
+    if (autoExamAttr !== null && t1 === 0 && t2 === 0 && ex === parseInt(autoExamAttr)) {
+      return null;
+    }
     return { 'Student ID': sid, 'Subject': name, 'Test1': t1, 'Test2': t2, 'Exam': ex, 'Total': t1 + t2 + ex };
-  }).filter(s => s['Total'] > 0 && !removedReportSubjects.has(s['Subject']));
+  }).filter(s => s && s['Total'] > 0 && !removedReportSubjects.has(s['Subject']));
 
   const traits = [
     ...AFFECTIVE_TRAITS.map((name, i) => ({
